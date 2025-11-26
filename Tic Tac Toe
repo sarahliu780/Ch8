@@ -1,0 +1,118 @@
+import java.util.Scanner;
+public class tictactoe{
+    public static void main (String []args) {
+        String playagain = "Y";
+        Scanner sc = new Scanner(System.in);
+        boolean win = false;
+        while(playagain.equals("Y")) {
+            String [][] grid = new String[3][3];
+            initialize(grid);
+            
+            for (int i = 0; i<9; i++) {
+                System.out.println("Round " + (i+1));
+            
+                print(grid);
+                if (i%2==0) {
+                    System.out.println("X, make your move (row,col):");
+                
+                    String move = sc.nextLine();
+                    String rownum = move.substring(0, 1);
+                    String columnnum = move.substring(2);
+                    int r = Integer.parseInt(rownum);
+                    int c = Integer.parseInt(columnnum);
+                    while (grid[r][c].equals("X") || grid[r][c].equals("O")) {
+                        System.out.println("Space is taken. Try again");    
+                        move = sc.nextLine();
+                        rownum = move.substring(0, 1);
+                        columnnum = move.substring(2);
+                        r = Integer.parseInt(rownum);
+                        c = Integer.parseInt(columnnum);
+                    }
+                    grid[r][c] = "X";
+                }
+                else {
+                    System.out.println("O, make your move (row,col):");
+                    String move = sc.nextLine();
+                    String rownum = move.substring(0, 1);
+                    String columnnum = move.substring(2);
+                    int r = Integer.parseInt(rownum);
+                    int c = Integer.parseInt(columnnum);
+                    while (grid[r][c].equals("X") || grid[r][c].equals("O")) {
+                        System.out.println("Space is taken. Try again");    
+                        move = sc.nextLine();
+                        rownum = move.substring(0, 1);
+                        columnnum = move.substring(2);
+                        r = Integer.parseInt(rownum);
+                        c = Integer.parseInt(columnnum);
+                    }
+                    grid[r][c] = "O";
+                }
+                //check if they won or not by | up down 3s in a row
+                for (int row = 0; row < 3; row++) {
+                    if ((grid[row][0].equals("X") && grid[row][1].equals("X") && grid[row][2].equals("X")) ||(grid[row][0].equals("O") && grid[row][1].equals("O") && grid[row][2].equals("O"))) {
+                        print(grid);
+                        System.out.println("U win!");
+                        win = true;
+                        break;
+                    }
+                }
+                if (win) {
+                    break;
+                }
+                //check if they won or not by -
+                for (int col = 0; col < 3; col++) {
+                    if ((grid[0][col].equals("X") && grid[1][col].equals("X") && grid[2][col].equals("X")) ||(grid[0][col].equals("O") && grid[1][col].equals("O") && grid[2][col].equals("O"))) {
+                        print(grid);
+                        System.out.println("U win!");
+                        win = true;
+                        break;
+                    }
+                }
+                if (win) {
+                    break;
+                }
+                if ((grid[0][0].equals("X")&&grid[1][1].equals("X")&&grid[2][2].equals("X")) || (grid[0][0].equals("O")&&grid[1][1].equals("O")&&grid[2][2].equals("O") )) {
+                    print(grid);
+                    System.out.println("U win!");
+                    win = true;
+                    break;
+                }
+                if (win) {
+                    break;
+                }
+                if ((grid[0][2].equals("X")&&grid[1][1].equals("X")&&grid[2][0].equals("X")) || (grid[0][2].equals("O")&&grid[1][1].equals("O")&&grid[2][0].equals("O") )) {
+                    print(grid);
+                    System.out.println("U win!");
+                    win = true;
+                    break;
+                }
+                if (win) {
+                    break;
+                }
+            }
+            
+            System.out.println("Play Again? Y/N");
+            playagain = sc.nextLine();
+        }    
+    }   
+    
+    
+    
+    
+//methods    
+    public static void initialize(String[][] grid) {
+        for (int row = 0; row < grid.length; row++) {
+            for (int col = 0; col < grid[0].length; col++) {
+                grid[row][col] = " ";
+            }
+        }
+    }
+    public static void print(String[][] grid) {
+        for (int row = 0; row<grid.length; row++) {
+                for (int col = 0; col < grid[0].length; col++) {
+                    System.out.print("[" + grid[row][col] + "]");
+                }
+                System.out.println();
+            }
+    }
+}
